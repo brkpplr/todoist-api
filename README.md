@@ -4,22 +4,27 @@
 
 ## Description
 
-This script aims to automate task creation and scheduling for the [Todoist](https://todoist.com/) app. 
+This script aims to automate task creation and scheduling for the [Todoist](https://todoist.com/) app.
 
 ## Building
 
-Just make sure you have the libraries listed in the modules. These are:
-- request
-- json
-- todoist-python (although I never used it, You can still acquire it)
+The API modules use `requests`. Install it in your Python environment:
+
+```powershell
+python -m pip install requests
+```
+
+The CLI reads `.data/api_data.json` from the current working directory; it expects a JSON object with a `token` field. Keep that file and any task data local; `.data/` is ignored by Git.
 
 ## Running
 
-You can run the program from your anywhere in your terminal by adding the following alias to your bash/zsh profile
+Run the program from the repository root so it can find `.data/api_data.json`:
 
-```alias ptodoist='~/<<<path-to-your-code-repo>>>/.bin.sh'```
+```powershell
+python main.py -h
+```
 
-The program takes certain arguments to run so in case you are not sure you can run ```ptodoist -h``` to bring up a list of all available commands.
+The tracked `.bin.sh` points to an obsolete checkout path. If you use a shell alias, point it at your current checkout instead.
 
 ## Current Capabilities
 
